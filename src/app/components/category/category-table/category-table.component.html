@@ -1,0 +1,42 @@
+<div class="table-responsive">
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Description</th>
+        <th>Actions</th>
+
+      </tr>
+    </thead>
+    <tbody>
+      @if (category.length === 0) {
+        <tr>
+          <td colspan="7" class="text-center">No category found</td>
+        </tr>
+      }
+      @for (category of category; track category.id) {
+        <tr>
+          <td>{{ category.id }}</td>
+          <td>{{ category.name }}</td>
+          <td>{{ category.description }}</td>
+          <td>
+          
+            @if (areActionsAvailable) {
+
+            <button (click)="callEditMethod.emit(category)" class="btn btn-sm btn-warning me-2" type="button">
+              Edit
+            </button>
+
+              <button (click)="callDeleteMethod.emit(category)" class="btn btn-sm btn-danger" type="button">
+                Delete
+              </button>
+
+             
+            }
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

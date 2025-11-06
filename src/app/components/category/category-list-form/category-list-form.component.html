@@ -1,0 +1,35 @@
+<form  [formGroup]="form">
+  <div>
+    <h2 class="mb-0">Add Category List</h2>
+  </div>
+
+  <div class="row">
+    <div class="col-4">
+      <div class="mb-2">
+        <label class="mb-1" for="name">Name*</label>
+        <input id="name" formControlName="name" type="text" class="form-control" />
+        <p *ngIf="form.get('name')?.invalid && (form.get('name')?.dirty || form.get('name')?.touched)"
+           class="text-danger my-1 p-absolute">
+          Name is required
+        </p>
+      </div>
+    </div>
+
+    <div class="col-4">
+      <div class="mb-2">
+        <label class="mb-1" for="description">Description*</label>
+        <input id="description" formControlName="description" type="text" class="form-control" />
+        <p *ngIf="form.get('description')?.invalid && (form.get('description')?.dirty || form.get('description')?.touched)"
+           class="text-danger my-1 p-absolute">
+          Description is required
+        </p>
+      </div>
+    </div>
+
+    <div class="col-4 d-flex align-items-center mt-3">
+      <button (click)="onSave()" [disabled]="form.invalid" class="btn btn-primary" type="button">
+        Save
+      </button>
+    </div>
+  </div>
+</form>
